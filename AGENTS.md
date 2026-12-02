@@ -39,6 +39,10 @@ para no volver a descubrirlo.
   alto); **logotipo** = «190(IAX)» (versión pequeña, desde 2 cm). No confundirlos.
 - El logotipo usa los **trazos reales del «190»** y compone «(IAX)» con Moglan y
   trazos finos de ras a ras del alto.
+- **En textil la impresión es a una tinta blanca**: el isologo va blanco entero y
+  con el «0» **punteado** (`isologo_punteado()` en `construir.py`); el degradado
+  no es serigrafiable ni sublimable. Las prendas de los mockups van teñidas al
+  azul de marca `#002028`.
 - Fuente **Moglan** en `~/Library/Fonts/Moglan.ttf` y en este repo; Montserrat en
   `Recursos de marca/`.
 - La carpeta de OneDrive real **no lleva espacios** en el nombre:
@@ -55,8 +59,10 @@ python3 construir.py --solo-manual   # 10 páginas A4 + PDF unido
 - No regenerar `Artes finales/` sin que se pida.
 - Cada página es un SVG con capas (`data-name` + `inkscape:groupmode="layer"`).
 - Los mockups textiles se recomponen con `Herramientas/mockups.py` (PSD → PNG con
-  `sips`, inpaint del diseño antiguo y pegado del isologo) y se embeben en base64
-  en `09-aplicaciones.svg`.
+  `sips`, teñido al azul de marca, inpaint del diseño antiguo y pegado de la marca
+  blanca) y se embeben en base64 en `09-aplicaciones.svg`. Son cuatro: isologo
+  punteado en sudadera (pecho) y camiseta (espalda), y logotipo 190(IAX) al pecho
+  izquierdo en sudadera y camiseta frontal.
 - Validar con `xmllint` y revisar las previews PNG antes de dar por cerrado.
 
 ## Publicación
