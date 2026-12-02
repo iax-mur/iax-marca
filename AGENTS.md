@@ -50,15 +50,20 @@ para no volver a descubrirlo.
   `stroke` del mismo color y uniones redondas); los trazos finos del escudo miden
   0.5–1.5 u, por eso +0.6 ya se nota. Se exportan con
   `python3 construir.py --composiciones DIR`.
-- **Receta de la trama (V2 aprobada, no cambiar sin pedirlo)**: retícula hexagonal
+- **Receta de la trama (aprobada, no cambiar sin pedirlo)**: retícula hexagonal
   de paso **4.4 pt**; origen `x0=294.16`, `y0=333.9077`, filas cada
   `4.4*√3/2=3.8103`, filas alternas desplazadas 2.2; se recorre solo
   `x ∈ [CLIP.x0, bbox del «0».x1 + paso/2]`, `y ≤ bbox del «0».y1`. Tonos:
-  `d = distancia a (439.1869, 420.9989)`; solo se dibuja si `d < 141`; radio
-  `4.4 * 0.70 * clamp((d-94)/(141-94))^0.42`. En la máscara, el círculo negro va
-  a `141 − 0.55*4.4 = 138.58` para que el primer anillo de puntos solape el trazo
-  macizo y no quede muesca. El corte es circular y concéntrico con el escudo (no
-  recto): es lo que hace que el «0» no parezca una «C».
+  `d = distancia a (439.1869, 420.9989)`; radio
+  `4.4 * 0.70 * clamp((d-94)/(141-94))^0.42`, y se dibuja si
+  `d < 141 + paso` (**el margen de un paso es imprescindible**: sin él quedan
+  cuñas de crema donde el contorno del «0» cruza el corte, arriba y abajo).
+  La máscara es un **círculo negro de r 141** y nada más: el «0» queda macizo
+  fuera y dentro solo se ve por los puntos. **Nunca** cerrar el área con el
+  rectángulo del clip: parte el trazo en recta y el «0» parece una «C».
+  En el asset la composición lleva el escudo a **+1.1 u** (`ESCUDO_VINILO`);
+  `logo_asset()` tiene `escudo_stroke=0` por defecto (artes finales fieles al
+  `.ai`), así que hay que pasarlo explícitamente en `COMPOSICIONES`.
 - Fuente **Moglan** en `~/Library/Fonts/Moglan.ttf` y en este repo; Montserrat en
   `Recursos de marca/`.
 - La carpeta de OneDrive real **no lleva espacios** en el nombre:
